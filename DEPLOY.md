@@ -9,3 +9,6 @@ The quote form prepares an email in the visitor's email app; it does not store o
 
 ## Preview catalog photos
 Department navigation is generated from catalog.js categories. Reference images are linked from Wikimedia Commons with author, source and license shown on each card; they are illustrative and unmodified, not supplier SKU photos. Replace these with verified supplier-approved image URLs and update the image source policy before going live. If a photo cannot load, a product icon is displayed instead.
+
+## eBooks (coming soon)
+The catalog includes planned digital guide listings with indicative prices and typographic cover previews. None can be added to cart or purchased; the API rejects digital checkout independently of the UI. Before activating any title, complete and review the manuscript, verify applicable law and technical accuracy, produce accessible PDF and EPUB files, establish download/refund terms and digital tax treatment, and implement a separate digital checkout without shipping, verified paid webhook processing, durable order records, private storage, expiring authorized download links, and customer delivery/support. Do not place paid book files in public/.
