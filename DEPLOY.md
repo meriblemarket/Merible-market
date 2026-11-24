@@ -12,3 +12,7 @@ Department navigation is generated from catalog.js categories. Reference images 
 
 ## eBooks (coming soon)
 The catalog includes planned digital guide listings with indicative prices and typographic cover previews. None can be added to cart or purchased; the API rejects digital checkout independently of the UI. Before activating any title, complete and review the manuscript, verify applicable law and technical accuracy, produce accessible PDF and EPUB files, establish download/refund terms and digital tax treatment, and implement a separate digital checkout without shipping, verified paid webhook processing, durable order records, private storage, expiring authorized download links, and customer delivery/support. Do not place paid book files in public/.
+
+
+## Storefront acceptance checklist
+After deploy, test department tiles, header search (including no matches), sorting, product details, eBook topic filters, cart quantity and removal, contact inquiry, and narrow mobile layouts. Confirm no live checkout or eBook checkout is enabled. Reference photo URLs and actual supplier stock remain to be verified.
