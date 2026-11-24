@@ -11,7 +11,7 @@ const key=process.env.STRIPE_SECRET_KEY||"";
 const stripe=/^[sr]k_test_/.test(key)?new Stripe(key):null;
 const enabled=Boolean(stripe && process.env.ENABLE_TEST_CHECKOUT==="true");
 app.set("trust proxy",1);
-app.use(helmet());
+app.use(helmet({contentSecurityPolicy:{directives:{imgSrc:["'self'","data:","https://thumb.wikimedia.org","https://upload.wikimedia.org"]}}}));
 app.post("/api/stripe/webhook",express.raw({type:"application/json"}),(req,res)=>{
  if(!stripe||!process.env.STRIPE_WEBHOOK_SECRET)return res.sendStatus(503);
  try {const event=stripe.webhooks.constructEvent(req.body,req.headers["stripe-signature"],process.env.STRIPE_WEBHOOK_SECRET); 

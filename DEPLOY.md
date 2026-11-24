@@ -5,3 +5,7 @@
 4. For Stripe sandbox testing, add STRIPE_SECRET_KEY (sk_test_...), enable ENABLE_TEST_CHECKOUT=true, and configure a test webhook at /api/stripe/webhook with its signing secret for checkout.session.completed. Use Stripe test card 4242 4242 4242 4242 and future expiry. Live keys are deliberately rejected.
 5. Before launch: confirm supplier, real SKUs, images, stock, prices, shipping, taxes, returns, privacy and terms. Add durable order database, idempotent webhook processing, fulfillment integration and customer receipts. Configure Stripe Tax and Invoicing where required. Verify tax registration obligations and production checkout before accepting real money.
 The quote form prepares an email in the visitor's email app; it does not store or send inquiries on the server. Sample products are not real inventory. No supplier API has been connected. No real orders can be placed.
+
+
+## Preview catalog photos
+Department navigation is generated from catalog.js categories. Reference images are linked from Wikimedia Commons with author, source and license shown on each card; they are illustrative and unmodified, not supplier SKU photos. Replace these with verified supplier-approved image URLs and update the image source policy before going live. If a photo cannot load, a product icon is displayed instead.
