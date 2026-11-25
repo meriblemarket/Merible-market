@@ -90,3 +90,21 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:900px){.site-header{grid-template-columns:1fr auto}.site-header nav{grid-column:2}.site-search{grid-row:2;grid-column:1/-1}.department-nav{grid-row:3}.department-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.site-header{gap:12px;grid-template-columns:1fr}.site-header nav{grid-column:1;grid-row:2;justify-content:flex-start}.site-search{grid-row:3}.department-nav{grid-row:4}.hero{grid-template-columns:1fr}.hero h1{font-size:40px}.hero-art .hero-tile{min-height:78px;padding:12px}.hero-art .hero-tile:first-child{min-height:76px}.publishing-feature{grid-template-columns:1fr}.publishing-art{max-width:300px}.department-tile{padding:12px}.footer-grid{grid-template-columns:1fr 1fr}.footer-grid>div:first-child{grid-column:1/-1}.product-card{padding:9px}.product-card h3{font-size:14px}.catalog-tools label{font-size:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Featured fiction wordmark and standalone novel destination */
+.ashes-brand-link{grid-column:4;grid-row:1;justify-self:end;display:flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid #8e664a;border-radius:10px;background:linear-gradient(135deg,#2c2330,#151b29);color:#f5dfbd;text-decoration:none;white-space:nowrap;min-width:0}
+.ashes-brand-link:hover{border-color:#f1bc84;background:#382a32}.ashes-emblem{width:42px;height:42px;flex:none;display:block}
+.ashes-brand-wordmark{display:flex;flex-direction:column;line-height:1.15;gap:4px}.ashes-brand-wordmark small{font-size:8px;letter-spacing:.14em;color:#efb785}.ashes-brand-wordmark strong{font:700 16px Georgia,serif}.ashes-brand-arrow{font-size:23px;color:#efb785}
+.site-header{grid-template-columns:auto minmax(0,1fr) auto auto}
+.ashes-page-cta{display:inline-block;border:1px solid #b98a61;border-radius:8px;color:#f5dfbd;padding:8px 14px;font-weight:650;font-size:14px}
+.ashes-page-cta:hover{background:#392a32}
+.ashes-page{background:#0b101b;color:#fff3df;color-scheme:dark}
+.ashes-page-header{background:#101421;color:#fff3df;border-color:#71513b}.ashes-page-header .brand span{color:#efb785}
+.ashes-page-masthead{display:flex;align-items:center;justify-content:center;gap:10px;margin:24px 0 0;color:#efb785;font-size:11px;font-weight:750;letter-spacing:.13em}
+.ashes-page-masthead .ashes-emblem{width:52px;height:52px}
+.ashes-page #ashes-title{font:700 clamp(38px,7vw,82px)/1.05 Georgia,serif;letter-spacing:-.045em;margin:12px 0;color:#fff3df}
+.ashes-series{border:0}.ashes-series .eyebrow{color:#efb785!important}.ashes-series-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ashes-series-grid article{background:#171a27;color:#fff3df;border-color:#71513b}.ashes-series-grid article p{color:#d6cbd0}.ashes-series-grid article a{color:#efb785}
+@media(max-width:1150px){.site-header{grid-template-columns:1fr auto auto}.site-header nav{grid-column:2;grid-row:1}.ashes-brand-link{grid-column:3;grid-row:1}.site-search{grid-column:1/-1;grid-row:2}.department-nav{grid-row:3}}
+@media(max-width:760px){.site-header{grid-template-columns:minmax(0,1fr) auto}.ashes-brand-link{grid-column:2;grid-row:1;gap:5px;padding:5px 7px}.ashes-brand-link .ashes-emblem{width:32px;height:32px}.ashes-brand-wordmark small{font-size:7px}.ashes-brand-wordmark strong{font-size:13px}.ashes-brand-arrow{display:none}.site-header nav{grid-column:1/-1;grid-row:2;justify-content:flex-start}.site-search{grid-row:3;grid-column:1/-1}.department-nav{grid-row:4}.ashes-series-grid{grid-template-columns:1fr}}
+@media(max-width:360px){.site-header .brand{font-size:15px}.ashes-brand-wordmark strong{font-size:11px}.ashes-brand-link .ashes-emblem{width:27px;height:27px}}
