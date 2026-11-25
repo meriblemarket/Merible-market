@@ -1,4 +1,4 @@
-const $=id=>document.getElementById(id);const usd=c=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(c/100);
+const $=id=>document.getElementById(id);const usd=c=>c==null?"Price to be announced":new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(c/100);
 let catalog=[],enabled=false,email="",filter="All",ebookTopic="All",query="",sort="featured",cart={};
 try{const raw=JSON.parse(localStorage.getItem("merible-cart")||"{}");if(raw&&typeof raw==="object"&&!Array.isArray(raw))cart=raw;}catch{}
 function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;}
@@ -8,8 +8,8 @@ function setDepartment(category,scroll=false){if(!departments().includes(categor
 function selectProducts(items,department,topic,term,order){
  const words=term.toLowerCase().trim().split(/\s+/).filter(Boolean);
  const result=items.filter(p=>(department==="All"||p.category===department)&&(department!=="eBooks"||topic==="All"||p.series===topic)&&words.every(w=>[p.name,p.description,p.category,p.series||""].join(" ").toLowerCase().includes(w)));
- if(order==="price-asc")result.sort((a,b)=>a.price-b.price);
- if(order==="price-desc")result.sort((a,b)=>b.price-a.price);
+ if(order==="price-asc")result.sort((a,b)=>(a.price??Infinity)-(b.price??Infinity));
+ if(order==="price-desc")result.sort((a,b)=>(b.price??-Infinity)-(a.price??-Infinity));
  if(order==="name")result.sort((a,b)=>a.name.localeCompare(b.name));
  return result;
 }
@@ -25,6 +25,7 @@ function renderDepartmentTiles(){
  }
 }
 function openDetails(p){
+ if(p.id==="sword-of-ashes"){location.hash="sword-of-ashes";document.getElementById("sword-of-ashes")?.scrollIntoView({block:"start"});return;}
  $("detail-title").textContent=p.name;
  const content=$("detail-content");content.replaceChildren();
  content.append(el("p",p.kind==="digital"?p.series+" · Digital guide":p.category,"product-category"),el("p",p.description),el("div",(p.status==="coming-soon"?"Planned price: ":"Preview price: ")+usd(p.price),"price"),el("p",p.kind==="digital"?"Planned PDF and EPUB editions. This book is not yet available for purchase.":"Illustrative listing. Supplier specifications, availability and shipping are not verified."));
@@ -44,15 +45,16 @@ function renderProducts(){
   const a=el("article",undefined,"product-card");
   const media=el("div",undefined,p.kind==="digital"?"product-media ebook-media":"product-media");
   const fallback=el("div",p.icon||"◇","product-icon");fallback.setAttribute("aria-hidden","true");
-  if(p.kind==="digital"){const cover=el("div",undefined,"ebook-cover theme-"+p.coverTheme);cover.setAttribute("aria-hidden","true");cover.append(el("span","MERIBLE GUIDES","cover-brand"),el("span",p.mark,"cover-mark"),el("strong",p.coverTitle,"cover-title"),el("span",p.series,"cover-series"));media.append(cover);}else media.append(fallback);
+  if(p.kind==="digital"){const cover=el("div",undefined,"ebook-cover theme-"+p.coverTheme);cover.setAttribute("aria-hidden","true");cover.append(el("span",p.series==="Fiction"?"D. R. ASHBORNE":"MERIBLE GUIDES","cover-brand"),el("span",p.mark,"cover-mark"),el("strong",p.coverTitle,"cover-title"),el("span",p.series,"cover-series"));media.append(cover);}else media.append(fallback);
   if(p.photo?.src){
    const img=el("img");img.alt=p.photo.caption;img.loading="lazy";img.decoding="async";img.referrerPolicy="no-referrer";
    img.onload=()=>{fallback.hidden=true;};img.onerror=()=>{img.remove();fallback.hidden=false;};img.src=p.photo.src;media.append(img);
   }
   a.append(media);
   if(p.photo?.source){const credit=el("div",undefined,"photo-credit");credit.append(el("span",p.photo.caption+" · "));const source=el("a",p.photo.author);source.href=p.photo.source;source.target="_blank";source.rel="noopener noreferrer";const license=el("a",p.photo.licenseLabel);license.href=p.photo.license;license.target="_blank";license.rel="noopener noreferrer";credit.append(source,document.createTextNode(" · "),license);a.append(credit);}
-  a.append(el("div",p.kind==="digital"?p.series+" · eBook":p.category,"product-category"),el("h3",p.name),el("p",p.description),el("div",p.status==="coming-soon"?"Planned "+usd(p.price):usd(p.price),"price"));
+  a.append(el("div",p.kind==="digital"?p.series+" · eBook":p.category,"product-category"),el("h3",p.name),el("p",p.description),el("div",p.price==null?usd(p.price):p.status==="coming-soon"?"Planned "+usd(p.price):usd(p.price),"price"));
   const detail=el("button","View details","detail-button");detail.type="button";detail.setAttribute("aria-label","View details for "+p.name);detail.onclick=()=>openDetails(p);a.append(detail);
+  if(p.id==="sword-of-ashes"){const link=el("a","Teaser & preorder information","primary");link.href="#sword-of-ashes";a.append(link);grid.append(a);continue;}
   const b=el("button",p.status==="coming-soon"?"Coming soon":"Add to cart","primary");if(p.status==="coming-soon"){b.disabled=true;b.setAttribute("aria-label",p.name+" — coming soon");a.append(b);grid.append(a);continue;}b.setAttribute("aria-label","Add "+p.name+" to cart");b.onclick=()=>{cart[p.id]=Math.min(10,(cart[p.id]||0)+1);save();};a.append(b);grid.append(a);
  }
 }
