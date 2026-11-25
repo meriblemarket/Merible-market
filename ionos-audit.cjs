@@ -5,7 +5,7 @@ const domain = 'merible.com';
 function get(path) {
   return new Promise((resolve, reject) => {
     const req = https.get('https://api.hosting.ionos.com/dns/v1/' + path, {
-      headers: { 'X-API-Key': process.env.IONOS_API_PREFIX + '.' + process.env.IONOS_API_SECRET, Accept: 'application/json' },
+      headers: { 'X-API-Key': process.env.IONOS_API_PREFIX + '.' + process.env.IONOS_API_SECRET, Accept: 'application/json', 'User-Agent': 'Merible-DNS-Audit/1.0' },
       timeout: 10000
     }, res => {
       let body = '';
