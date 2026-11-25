@@ -25,7 +25,7 @@ function renderDepartmentTiles(){
  }
 }
 function openDetails(p){
- if(p.id==="sword-of-ashes"){location.hash="sword-of-ashes";document.getElementById("sword-of-ashes")?.scrollIntoView({block:"start"});return;}
+ if(p.id==="sword-of-ashes"){location.assign("/sword-of-ashes.html");return;}
  $("detail-title").textContent=p.name;
  const content=$("detail-content");content.replaceChildren();
  content.append(el("p",p.kind==="digital"?p.series+" · Digital guide":p.category,"product-category"),el("p",p.description),el("div",(p.status==="coming-soon"?"Planned price: ":"Preview price: ")+usd(p.price),"price"),el("p",p.kind==="digital"?"Planned PDF and EPUB editions. This book is not yet available for purchase.":"Illustrative listing. Supplier specifications, availability and shipping are not verified."));
@@ -54,7 +54,7 @@ function renderProducts(){
   if(p.photo?.source){const credit=el("div",undefined,"photo-credit");credit.append(el("span",p.photo.caption+" · "));const source=el("a",p.photo.author);source.href=p.photo.source;source.target="_blank";source.rel="noopener noreferrer";const license=el("a",p.photo.licenseLabel);license.href=p.photo.license;license.target="_blank";license.rel="noopener noreferrer";credit.append(source,document.createTextNode(" · "),license);a.append(credit);}
   a.append(el("div",p.kind==="digital"?p.series+" · eBook":p.category,"product-category"),el("h3",p.name),el("p",p.description),el("div",p.price==null?usd(p.price):p.status==="coming-soon"?"Planned "+usd(p.price):usd(p.price),"price"));
   const detail=el("button","View details","detail-button");detail.type="button";detail.setAttribute("aria-label","View details for "+p.name);detail.onclick=()=>openDetails(p);a.append(detail);
-  if(p.id==="sword-of-ashes"){const link=el("a","Teaser & preorder information","primary");link.href="#sword-of-ashes";a.append(link);grid.append(a);continue;}
+  if(p.id==="sword-of-ashes"){const link=el("a","Teaser & preorder information","primary");link.href="/sword-of-ashes.html";a.append(link);grid.append(a);continue;}
   const b=el("button",p.status==="coming-soon"?"Coming soon":"Add to cart","primary");if(p.status==="coming-soon"){b.disabled=true;b.setAttribute("aria-label",p.name+" — coming soon");a.append(b);grid.append(a);continue;}b.setAttribute("aria-label","Add "+p.name+" to cart");b.onclick=()=>{cart[p.id]=Math.min(10,(cart[p.id]||0)+1);save();};a.append(b);grid.append(a);
  }
 }
