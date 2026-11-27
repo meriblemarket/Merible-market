@@ -8,5 +8,6 @@ fetch('/api/catalog').then(r=>r.json()).then(data=>{
  const button=document.createElement('button');button.className='primary';button.textContent=data.ebookCheckoutEnabled?'Buy ebook — $9.99':'Checkout opening soon';button.disabled=!data.ebookCheckoutEnabled;
  const status=document.createElement('p');status.setAttribute('role','status');
  button.onclick=async()=>{button.disabled=true;status.textContent='Opening secure checkout…';try{const r=await fetch('/api/ebooks/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:book.id})});const d=await r.json();if(!r.ok)throw Error(d.error);location.assign(d.url);}catch(e){status.textContent=e.message;button.disabled=false;}};
- section.append(heading,description,price,button,status);document.getElementById('publishing').before(section);
+ const policy=document.createElement('p');policy.textContent="Digital purchases are final, except where refunds are required by law. For download problems or duplicate charges, contact contact@merible.com.";
+ section.append(heading,description,price,policy,button,status);document.getElementById('publishing').before(section);
 }).catch(()=>{});
