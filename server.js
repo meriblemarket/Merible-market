@@ -1,3 +1,4 @@
+import {book,installDigitalSales} from "./digital-sales.js";
 import express from "express";
 import helmet from "helmet";
 import rateLimit from "express-rate-limit";
@@ -8,8 +9,8 @@ import {fileURLToPath} from "node:url";
 const app=express();
 const root=path.dirname(fileURLToPath(import.meta.url));
 const key=process.env.STRIPE_SECRET_KEY||"";
-const stripe=/^[sr]k_test_/.test(key)?new Stripe(key):null;
-const enabled=Boolean(stripe && process.env.ENABLE_TEST_CHECKOUT==="true");
+const stripe=/^[sr]k_(test|live)_/.test(key)?new Stripe(key):null;
+const enabled=Boolean(stripe && /^[sr]k_test_/.test(key) && process.env.ENABLE_TEST_CHECKOUT==="true");
 app.set("trust proxy",1);
 app.use(helmet({contentSecurityPolicy:{directives:{imgSrc:["'self'","data:","https://thumb.wikimedia.org","https://upload.wikimedia.org"]}}}));
 app.post("/api/stripe/webhook",express.raw({type:"application/json"}),(req,res)=>{
@@ -23,7 +24,8 @@ app.post("/api/stripe/webhook",express.raw({type:"application/json"}),(req,res)=
 app.use(express.json({limit:"16kb"}));
 app.use("/api",rateLimit({windowMs:60000,limit:60,standardHeaders:true,legacyHeaders:false}));
 app.get("/health",(_req,res)=>res.json({ok:true}));
-app.get("/api/catalog",(_req,res)=>res.json({products,checkoutEnabled:enabled,contactEmail:process.env.CONTACT_EMAIL||""}));
+const digital=installDigitalSales(app,{stripe});
+app.get("/api/catalog",(_req,res)=>res.json({products:[{...book,status:"coming-soon"},...products],ebookCheckoutEnabled:digital.ready(),checkoutEnabled:enabled,contactEmail:process.env.CONTACT_EMAIL||"contact@merible.com"}));
 app.post("/api/checkout",async(req,res)=>{
  if(!enabled)return res.status(503).json({error:"Checkout is not enabled. This is a preview store."});
  const items=req.body?.items;
@@ -42,3 +44,4 @@ app.post("/api/checkout",async(req,res)=>{
 });
 app.use(express.static(path.join(root,"public")));
 app.listen(process.env.PORT||3000,"0.0.0.0",()=>console.log("Merible Market running"));
+
