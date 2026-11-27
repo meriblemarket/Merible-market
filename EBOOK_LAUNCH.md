@@ -8,7 +8,9 @@ Before activation:
 - Install the PDF and EPUB outside public/ on durable private hosting available to this service. Set absolute EBOOK_PDF_PATH and EBOOK_EPUB_PATH.
 - Configure a server-side Stripe test key and PUBLIC_URL=https://merible.com. Never put keys in the browser or repository.
 - Set ENABLE_EBOOK_CHECKOUT=true only in the test environment, complete a test purchase and verify both downloads and denied unpaid access.
-- Decide and publish digital refund terms, privacy notice and purchase terms. Refund policy is not yet approved.
+- Publish privacy notice and purchase terms. The approved refund policy is displayed beside the ebook buy button.
+
+Approved refund policy: Digital purchases are final, except where refunds are required by law. For download problems or duplicate charges, contact contact@merible.com.
 - Confirm the live account can accept charges. Configure its server-side key securely and enable only after the test and policy review.
 
 No ebook bytes are committed to this branch. Existing physical-goods checkout remains restricted to test keys. Other catalog products remain preview items.
