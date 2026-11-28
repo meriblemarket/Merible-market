@@ -7,3 +7,5 @@ Private deployment assets were copied from the approved existing PDF, EPUB and n
 The Sword of Ashes and The Broken Crown remain forthcoming. Their pages do not accept paid preorders. The 42-second opening animatic is public promotional media.
 
 Other guides in the catalog remain coming-soon concepts until their manuscripts and fulfillment are ready.
+
+Build Your Own Linux by D. R. Ashborne: uploaded EPUB, 15 chapters and three appendices. Listed under Technology with its embedded cover. Private asset: `private/ebooks/build-your-own-linux.epub`. Price and Stripe fulfillment are not yet configured; the listing remains coming soon. No PDF edition is promised.
