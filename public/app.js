@@ -24,7 +24,12 @@ function renderDepartmentTiles(){
  b.onclick=()=>setDepartment(category,true);tiles.append(b);
  }
 }
+async function buyEbook(p,button){
+ button.disabled=true;
+ try{const r=await fetch("/api/digital/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({productId:p.id})});const d=await r.json();if(!r.ok)throw Error(d.error);location.assign(d.url);}catch(e){button.disabled=false;button.textContent=e.message;}
+}
 function openDetails(p){
+ if(p.id==="ebook-website"&&p.status==="available"){const b=el("button","Buy ebook","primary");$("detail-title").textContent=p.name;$("detail-content").replaceChildren(el("p",p.description),el("p",usd(p.price)+" · EPUB · Download after verified payment"),b);b.onclick=()=>buyEbook(p,b);$("product-detail").showModal();return;}
  if(p.id==="sword-of-ashes"){location.assign("/sword-of-ashes.html");return;}
  $("detail-title").textContent=p.name;
  const content=$("detail-content");content.replaceChildren();
@@ -55,6 +60,7 @@ function renderProducts(){
   a.append(el("div",p.kind==="digital"?p.series+" · eBook":p.category,"product-category"),el("h3",p.name),el("p",p.description),el("div",p.price==null?usd(p.price):p.status==="coming-soon"?"Planned "+usd(p.price):usd(p.price),"price"));
   const detail=el("button","View details","detail-button");detail.type="button";detail.setAttribute("aria-label","View details for "+p.name);detail.onclick=()=>openDetails(p);a.append(detail);
   if(p.id==="sword-of-ashes"){const link=el("a","Teaser & preorder information","primary");link.href="/sword-of-ashes.html";a.append(link);grid.append(a);continue;}
+  if(p.id==="ebook-website"&&p.status==="available"){const buy=el("button","Buy ebook","primary");buy.onclick=()=>buyEbook(p,buy);a.append(buy);grid.append(a);continue;}
   const b=el("button",p.status==="coming-soon"?"Coming soon":"Add to cart","primary");if(p.status==="coming-soon"){b.disabled=true;b.setAttribute("aria-label",p.name+" — coming soon");a.append(b);grid.append(a);continue;}b.setAttribute("aria-label","Add "+p.name+" to cart");b.onclick=()=>{cart[p.id]=Math.min(10,(cart[p.id]||0)+1);save();};a.append(b);grid.append(a);
  }
 }
