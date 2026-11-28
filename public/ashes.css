@@ -10,3 +10,6 @@
 .ashes-info{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;margin-top:24px;align-items:start}.ashes-info p{max-width:65ch}.ashes-preorder{border:1px solid #71513b;background:#171a27;padding:20px;border-radius:12px}.ashes-preorder h3{margin:0;font-size:22px}.ashes-preorder .primary{background:#efb785;color:#21171a}.ashes-preorder input{background:#fff;color:#172335}.ashes-preorder label{color:#fff3df}.ashes-preorder .small{font-size:12px}.ashes-preorder a{text-decoration:underline}.ashes-preorder button:disabled{opacity:.6}
 @media(max-width:650px){.ashes-info{grid-template-columns:1fr}.ashes-screen{border-radius:8px}.ashes-caption{padding:10px}}
 @media(prefers-reduced-motion:reduce){.ashes-art{transition:none}}
+
+/* Official Book One cover; preserve complete portrait artwork. */
+.ashes-book-cover{display:block;width:min(100%,280px);height:auto;object-fit:contain;border-radius:6px;box-shadow:0 12px 30px #0005;margin:0 auto 24px}.publishing-art .ashes-book-cover{margin:0 auto;width:min(100%,260px)}
