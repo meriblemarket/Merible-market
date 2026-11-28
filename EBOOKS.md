@@ -1,13 +1,13 @@
-# Digital catalog
+# Ebook checkout and delivery
 
-From Zero to Live is the initial digital product: $9.99 USD plus applicable tax, PDF + EPUB + companion Northstar starter-code ZIP. Landing page: `/from-zero-to-live.html`. Delivery: `/download.html`, using a verified Stripe Checkout Session. See DEPLOY.md for activation requirements.
+`ebook-config.js` maps all seven user-provided individual Stripe Payment Links to their verified product prices ($9.99 USD), private files, download API routes and expected return URLs.
 
-Private deployment assets were copied from the approved existing PDF, EPUB and northstar_starter.zip. These are distributed only after a payment check. The original files remain unchanged.
+The catalog exposes a Buy button only after the live server verifies the active link, exact price and quantity, automatic-tax configuration, correct post-payment redirect, and every promised local file. A configured link alone does not make a title available.
 
-The Sword of Ashes and The Broken Crown remain forthcoming. Their pages do not accept paid preorders. The 42-second opening animatic is public promotional media.
+Present deployment files: From Zero to Live (PDF, EPUB, starter ZIP), Build Your Own Linux (EPUB), and Prospector’s Guide to Gold and Diamonds (EPUB).
 
-Other guides in the catalog remain coming-soon concepts until their manuscripts and fulfillment are ready.
+Pending deployment files: Abandoned to Sold, Build It to Learn It, The Sword of Ashes and The Broken Crown. Their checkout mappings are prepared but they must remain unavailable until their files and return URLs pass verification. Do not publish the retired all-seven bundle: it has no bundle fulfillment flow.
 
-Build Your Own Linux by D. R. Ashborne: uploaded EPUB, 15 chapters and three appendices. Listed under Technology with its embedded cover. Private asset: `private/ebooks/build-your-own-linux.epub`. Price and Stripe fulfillment are not yet configured; the listing remains coming soon. No PDF edition is promised.
+Each link's Stripe `after_completion.redirect.url` must equal its `downloadPage` in `ebook-config.js`. The existing live read key must have the permissions in DEPLOY.md. Download verification checks the exact paid product, refunds, disputes and expiry. No email delivery system is configured.
 
-The Prospector’s Guide to Gold and Diamonds by D. R. Ashborne: uploaded EPUB with embedded cover. Listed under Prospecting & Outdoors. Private asset: `private/ebooks/prospectors-guide-to-gold-and-diamonds.epub`. Price and Stripe fulfillment await configuration; listing remains coming soon. Only the EPUB edition is included.
+Validation: `npm test` covers 35 cases including all seven configurations, missing files, wrong redirects, cross-book purchase rejection and authenticated HTTP downloads. Mocked payment tests do not constitute a real customer payment test.

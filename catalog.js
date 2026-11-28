@@ -32,4 +32,6 @@ export const products = [
 {"id":"ashes-bookmark","name":"The Sword of Ashes Collector Bookmark","price":699,"category":"Merible Originals","icon":"✦","description":"A planned collectible bookmark inspired by the Merible Studios science fiction series.","status":"coming-soon"},
 {"id":"ashes-art-print","name":"The Sword of Ashes Art Print","price":1999,"category":"Merible Originals","icon":"✦","description":"A planned original illustrated print inspired by the world of Ashen.","status":"coming-soon"},
 {"id":"broken-crown","name":"The Broken Crown — Book Two","series":"Fiction","mark":"♛","coverTitle":"The Broken Crown","description":"The planned second novel in D. R. Ashborne’s science fiction series.","price":null,"coverTheme":"violet","category":"eBooks","kind":"digital","status":"coming-soon","icon":"▤"}
+,
+{"id": "build-it-to-learn-it", "name": "Build It to Learn It", "series": "Technology", "mark": "CODE", "coverTitle": "Build It to Learn It", "description": "Learn programming through practical projects.", "price": 999, "coverTheme": "teal", "category": "eBooks", "kind": "digital", "status": "coming-soon", "icon": "\u25a4"}
 ];
