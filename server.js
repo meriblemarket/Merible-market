@@ -1,3 +1,4 @@
+import {BOOKS} from './digital-books.js';
 import express from "express";
 import helmet from "helmet";
 import rateLimit from "express-rate-limit";
@@ -5,7 +6,7 @@ import Stripe from "stripe";
 import {products} from "./catalog.js";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
-import {digitalStore, BOOK} from "./digital-store.js";
+import {digitalStore} from "./digital-store.js";
 const app=express();
 const root=path.dirname(fileURLToPath(import.meta.url));
 const key=process.env.STRIPE_SECRET_KEY||"";
@@ -29,7 +30,7 @@ app.use(express.json({limit:"16kb"}));
 app.use("/api",rateLimit({windowMs:60000,limit:60,standardHeaders:true,legacyHeaders:false}));
 app.get("/health",(_req,res)=>res.json({ok:true}));
 digital.mount(app);
-app.get("/api/catalog",(_req,res)=>res.json({products:products.map(p=>p.id===BOOK.id?{...p,status:digital.ready?"available":"coming-soon",purchaseUrl:digital.ready?BOOK.paymentLink:null}:p),checkoutEnabled:enabled,digitalCheckoutEnabled:digital.ready,contactEmail:process.env.CONTACT_EMAIL||"contact@merible.com"}));
+app.get("/api/catalog",(_req,res)=>res.json({products:products.map(p=>{const book=BOOKS.find(b=>b.id===p.id);return book?{...p,price:book.price,status:digital.readyFor(p.id)?"available":"coming-soon",editionNote:Object.keys(book.formats).map(f=>f.toUpperCase()).join(" + ")+" edition · Download after confirmed payment",purchaseUrl:digital.readyFor(p.id)?book.paymentLink:null}:p;}),checkoutEnabled:enabled,digitalCheckoutEnabled:digital.ready,contactEmail:process.env.CONTACT_EMAIL||"contact@merible.com"}));
 app.post("/api/checkout",async(req,res)=>{
  if(!enabled)return res.status(503).json({error:"Checkout is not enabled. This is a preview store."});
  const items=req.body?.items;
