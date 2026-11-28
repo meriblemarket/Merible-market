@@ -3,8 +3,14 @@ import assert from 'node:assert/strict';
 import express from 'express';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {mkdtempSync,mkdirSync,writeFileSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {after} from 'node:test';
 import {digitalStore,BOOK} from '../digital-store.js';
-const root=path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const root=mkdtempSync(path.join(tmpdir(),'merible-delivery-test-'));
+mkdirSync(path.join(root,'private','ebooks'),{recursive:true});
+for(const [file] of Object.values(BOOK.formats))writeFileSync(path.join(root,'private','ebooks',file),file.endsWith('.pdf')?'%PDF-test-fixture':'PK-test-fixture');
+after(()=>rmSync(root,{recursive:true,force:true}));
 const id='cs_live_'+'A'.repeat(40),now=1795900000000;
 function fixture(overrides={}){
  const session={id,mode:'payment',payment_link:BOOK.paymentLinkId,livemode:true,status:'complete',payment_status:'paid',created:now/1000-60,currency:'usd',amount_subtotal:999,amount_total:1059,payment_intent:{status:'succeeded',latest_charge:{paid:true,refunded:false,amount_refunded:0,disputed:false}},...overrides};
@@ -33,3 +39,15 @@ test('HTTP downloads require payment, send private cache headers and exact bytes
   const wrong=await fetch(base+'/api/download/unknown?session_id='+id);assert.equal(wrong.status,404);
  }finally{await new Promise(r=>server.close(r));}
 });
+
+test('a second book unlocks only its EPUB and uses its own price',async()=>{
+ const f=fixture();const second={id:'second',name:'Second book',price:499,priceId:'price_second',paymentLinkId:'plink_second',paymentLink:'https://buy.stripe.com/second',formats:{epub:['second.epub','application/epub+zip']}};
+ writeFileSync(path.join(root,'private','ebooks','second.epub'),'PK-second-book');
+ f.session.payment_link=second.paymentLinkId;f.session.amount_subtotal=499;f.session.amount_total=499;f.line.price.id=second.priceId;f.line.amount_subtotal=499;
+ const store=digitalStore({stripe:f.stripe,root,live:true,books:[BOOK,second],now:()=>now});
+ assert.deepEqual(await store.verify(id),{title:'Second book',formats:['epub']});
+ const app=express();store.mount(app);const server=app.listen(0,'127.0.0.1');await new Promise(r=>server.once('listening',r));const base='http://127.0.0.1:'+server.address().port;
+ try{const denied=await fetch(base+'/api/download/pdf?session_id='+id);assert.equal(denied.status,404);const epub=await fetch(base+'/api/download/epub?session_id='+id);assert.equal(await epub.text(),'PK-second-book');}finally{await new Promise(r=>server.close(r));}
+ f.line.price.id=BOOK.priceId;await assert.rejects(store.verify(id),e=>e.status===403);
+});
+test('readiness is tracked per book and a pending title cannot disable the existing ebook',async()=>{const f=fixture();assert.equal(await f.store.refresh(),true);assert.equal(f.store.readyFor(BOOK.id),true);assert.equal(f.store.readyFor('sword-of-ashes'),false);});
