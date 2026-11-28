@@ -1,18 +1,37 @@
-# Deploy to Render
-1. In Render dashboard select New > Blueprint and connect the meriblemarket/Merible-market repository. Use render.yaml at repository root. Alternatively create a Node web service, branch main, build npm install --omit=dev, start npm start, health /health.
-2. Configure CONTACT_EMAIL to an actual monitored business email. Leave ENABLE_TEST_CHECKOUT=false and leave Stripe values blank if possible; alternatively use Stripe test keys only. Never commit secrets. If Blueprint prompts for values you do not have, use manual web-service setup and add them later.
-3. Deploy; open the assigned onrender.com URL. Verify catalog, cart, service inquiry email and /health.
-4. For Stripe sandbox testing, add STRIPE_SECRET_KEY (sk_test_...), enable ENABLE_TEST_CHECKOUT=true, and configure a test webhook at /api/stripe/webhook with its signing secret for checkout.session.completed. Use Stripe test card 4242 4242 4242 4242 and future expiry. Live keys are deliberately rejected.
-5. Before launch: confirm supplier, real SKUs, images, stock, prices, shipping, taxes, returns, privacy and terms. Add durable order database, idempotent webhook processing, fulfillment integration and customer receipts. Configure Stripe Tax and Invoicing where required. Verify tax registration obligations and production checkout before accepting real money.
-The quote form prepares an email in the visitor's email app; it does not store or send inquiries on the server. Sample products are not real inventory. No supplier API has been connected. No real orders can be placed.
+# Merible Market deployment
 
+Render service: existing meriblemarket/Merible-market checkout, `main` branch.
+Build: `npm install --omit=dev`. Start: `npm start`. Node 22.
 
-## Preview catalog photos
-Department navigation is generated from catalog.js categories. Reference images are linked from Wikimedia Commons with author, source and license shown on each card; they are illustrative and unmodified, not supplier SKU photos. Replace these with verified supplier-approved image URLs and update the image source policy before going live. If a photo cannot load, a product icon is displayed instead.
+## Digital ebook launch
 
-## eBooks (coming soon)
-The catalog includes planned digital guide listings with indicative prices and typographic cover previews. None can be added to cart or purchased; the API rejects digital checkout independently of the UI. Before activating any title, complete and review the manuscript, verify applicable law and technical accuracy, produce accessible PDF and EPUB files, establish download/refund terms and digital tax treatment, and implement a separate digital checkout without shipping, verified paid webhook processing, durable order records, private storage, expiring authorized download links, and customer delivery/support. Do not place paid book files in public/.
+From Zero to Live is $9.99 USD plus applicable tax. The approved existing Stripe Payment Link is https://buy.stripe.com/fZu4gBgCE83D2MNe2c8k800 and the price is `price_1Ugc50QYLFF9CXvfgRTjwO1p`.
 
+The server requires STRIPE_SECRET_KEY (a live secret or restricted key with read access to Payment Links, Checkout Sessions and line items, PaymentIntents and Charges) for verified downloads. Never commit the key. CONTACT_EMAIL should be `contact@merible.com`. PUBLIC_URL should be `https://merible.com`.
 
-## Storefront acceptance checklist
-After deploy, test department tiles, header search (including no matches), sorting, product details, eBook topic filters, cart quantity and removal, contact inquiry, and narrow mobile layouts. Confirm no live checkout or eBook checkout is enabled. Reference photo URLs and actual supplier stock remain to be verified.
+Keep paid files in `private/ebooks/`, never under `public/`. The private GitHub repository is the deployment source for these files. Do not make the repository public with paid assets in its history. Public static routes cannot serve these files.
+
+The Stripe Payment Link must redirect after completion to exactly:
+`https://merible.com/download.html?session_id={CHECKOUT_SESSION_ID}`
+
+Checkout appears only after the server verifies the active live link, automatic tax, price, quantity, redirect and all three local files. Availability refreshes every minute. If configuration or Stripe access is missing, the Buy button stays unavailable.
+
+Every download checks the Checkout Session directly with Stripe, requiring the exact live Payment Link and price, a completed paid one-time payment, expected USD subtotal, and a succeeded charge without refunds or disputes. Links expire 30 days after purchase. The session ID is a private bearer credential: keep it out of analytics, access-log exports, and shared screenshots. Responses use `no-store` and `no-referrer` headers. The download page loads no third-party scripts.
+
+Stripe remains the transaction record. There is no local order database or email delivery service. Delivery is immediate on the return page after verified payment. Enable Stripe payment receipt emails in the dashboard and handle recovery requests at contact@merible.com. A webhook is not required to authorize downloads; the optional signed webhook endpoint acknowledges events without fulfillment side effects.
+
+## Launch checks
+
+- Confirm Stripe identity requirements, bank account and payout readiness.
+- Confirm the product tax category and the business's actual tax registrations; automatic tax alone does not create registrations.
+- Review the published delivery, refund, privacy and use policies with the business owner.
+- Verify the live key and payment-link return URL, then the availability API and mobile landing page.
+- Test successful payment and all delivered files through sandbox before advertising. Local automated tests use mocked Stripe records and do not charge a card. A real end-to-end payment has not been performed by those tests.
+
+## Preview catalog and services
+
+All other ebooks and physical product concepts remain previews. Physical checkout is available only with a test key and ENABLE_TEST_CHECKOUT=true; live physical checkout is disabled. There is no supplier or dropshipping integration. Contact forms prepare drafts in the customer's email application, which the customer must send.
+
+## Verification
+
+`npm test` verifies eligible and ineligible purchases, refund/dispute rejection, expiry, exact product matching, failure behavior, private HTTP responses and all three file downloads. `node --check` can validate browser and server JavaScript. The teaser at `/media/sword-of-ashes-teaser.mp4` is the user-supplied 42-second opening animatic, remuxed for progressive playback.

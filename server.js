@@ -5,25 +5,31 @@ import Stripe from "stripe";
 import {products} from "./catalog.js";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
+import {digitalStore, BOOK} from "./digital-store.js";
 const app=express();
 const root=path.dirname(fileURLToPath(import.meta.url));
 const key=process.env.STRIPE_SECRET_KEY||"";
-const stripe=/^[sr]k_test_/.test(key)?new Stripe(key):null;
-const enabled=Boolean(stripe && process.env.ENABLE_TEST_CHECKOUT==="true");
+const stripe=/^[sr]k_(test|live)_/.test(key)?new Stripe(key,{timeout:10000,maxNetworkRetries:1}):null;
+const live=/^[sr]k_live_/.test(key);
+const digital=digitalStore({stripe,root,live});
+void digital.refresh();
+const refreshTimer=setInterval(()=>digital.refresh(),60000);refreshTimer.unref();
+const enabled=Boolean(stripe && !live && process.env.ENABLE_TEST_CHECKOUT==="true");
 app.set("trust proxy",1);
 app.use(helmet({contentSecurityPolicy:{directives:{imgSrc:["'self'","data:","https://thumb.wikimedia.org","https://upload.wikimedia.org"]}}}));
 app.post("/api/stripe/webhook",express.raw({type:"application/json"}),(req,res)=>{
  if(!stripe||!process.env.STRIPE_WEBHOOK_SECRET)return res.sendStatus(503);
  try {const event=stripe.webhooks.constructEvent(req.body,req.headers["stripe-signature"],process.env.STRIPE_WEBHOOK_SECRET); 
- // Preview only: no order fulfillment. Do not use this as a production order ledger.
- if(event.type==="checkout.session.completed") console.info("Test checkout completed",event.id);
+ // Downloads verify payment directly against Stripe; webhook retries have no fulfillment side effects.
+ if(event.type==="checkout.session.completed") console.info("Checkout completed",event.id);
  return res.json({received:true});
  } catch {return res.sendStatus(400);}
 });
 app.use(express.json({limit:"16kb"}));
 app.use("/api",rateLimit({windowMs:60000,limit:60,standardHeaders:true,legacyHeaders:false}));
 app.get("/health",(_req,res)=>res.json({ok:true}));
-app.get("/api/catalog",(_req,res)=>res.json({products,checkoutEnabled:enabled,contactEmail:process.env.CONTACT_EMAIL||""}));
+digital.mount(app);
+app.get("/api/catalog",(_req,res)=>res.json({products:products.map(p=>p.id===BOOK.id?{...p,status:digital.ready?"available":"coming-soon",purchaseUrl:digital.ready?BOOK.paymentLink:null}:p),checkoutEnabled:enabled,digitalCheckoutEnabled:digital.ready,contactEmail:process.env.CONTACT_EMAIL||"contact@merible.com"}));
 app.post("/api/checkout",async(req,res)=>{
  if(!enabled)return res.status(503).json({error:"Checkout is not enabled. This is a preview store."});
  const items=req.body?.items;
