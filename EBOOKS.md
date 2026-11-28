@@ -9,3 +9,5 @@ The Sword of Ashes and The Broken Crown remain forthcoming. Their pages do not a
 Other guides in the catalog remain coming-soon concepts until their manuscripts and fulfillment are ready.
 
 Build Your Own Linux by D. R. Ashborne: uploaded EPUB, 15 chapters and three appendices. Listed under Technology with its embedded cover. Private asset: `private/ebooks/build-your-own-linux.epub`. Price and Stripe fulfillment are not yet configured; the listing remains coming soon. No PDF edition is promised.
+
+The Prospector’s Guide to Gold and Diamonds by D. R. Ashborne: uploaded EPUB with embedded cover. Listed under Prospecting & Outdoors. Private asset: `private/ebooks/prospectors-guide-to-gold-and-diamonds.epub`. Price and Stripe fulfillment await configuration; listing remains coming soon. Only the EPUB edition is included.
