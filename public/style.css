@@ -108,3 +108,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:1150px){.site-header{grid-template-columns:1fr auto auto}.site-header nav{grid-column:2;grid-row:1}.ashes-brand-link{grid-column:3;grid-row:1}.site-search{grid-column:1/-1;grid-row:2}.department-nav{grid-row:3}}
 @media(max-width:760px){.site-header{grid-template-columns:minmax(0,1fr) auto}.ashes-brand-link{grid-column:2;grid-row:1;gap:5px;padding:5px 7px}.ashes-brand-link .ashes-emblem{width:32px;height:32px}.ashes-brand-wordmark small{font-size:7px}.ashes-brand-wordmark strong{font-size:13px}.ashes-brand-arrow{display:none}.site-header nav{grid-column:1/-1;grid-row:2;justify-content:flex-start}.site-search{grid-row:3;grid-column:1/-1}.department-nav{grid-row:4}.ashes-series-grid{grid-template-columns:1fr}}
 @media(max-width:360px){.site-header .brand{font-size:15px}.ashes-brand-wordmark strong{font-size:11px}.ashes-brand-link .ashes-emblem{width:27px;height:27px}}
+
+/* Published ebook artwork */
+.digital-book-cover{display:block;width:100%;max-width:400px;height:auto;justify-self:center;border-radius:8px;box-shadow:0 18px 40px #0004}
+.detail-book-cover{display:block;width:min(100%,240px);height:auto;margin:0 auto 24px;border-radius:6px}
+.ashes-promo-image{display:block;width:min(100%,640px);height:auto;margin:24px auto;border-radius:8px}

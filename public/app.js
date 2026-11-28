@@ -29,6 +29,7 @@ function openDetails(p){
  if(p.id==="sword-of-ashes"){location.assign("/sword-of-ashes.html");return;}
  $("detail-title").textContent=p.name;
  const content=$("detail-content");content.replaceChildren();
+ if(p.kind==="digital"&&p.coverImage){const img=el("img",undefined,"detail-book-cover");img.src=p.coverImage;img.alt=p.name+" — book cover";img.width=400;img.height=600;content.append(img);}
  content.append(el("p",p.kind==="digital"?p.series+" · Digital guide":p.category,"product-category"),el("p",p.description),el("div",(p.status==="coming-soon"?"Planned price: ":(p.kind==="digital"?"Price: ":"Preview price: "))+usd(p.price),"price"),el("p",p.kind==="digital"?(p.editionNote||"Planned PDF and EPUB editions. This book is not yet available for purchase."):"Illustrative listing. Supplier specifications, availability and shipping are not verified."));
  if(p.series==="Property & Rehabilitation")content.append(el("p","Educational information, not legal advice. Local laws vary; obtain lawful permission before entering any property."));
  if(p.kind==="digital"&&p.purchaseUrl){const a=el("a","Buy ebook — "+usd(p.price),"primary");a.href=p.purchaseUrl;content.append(a);}
@@ -47,7 +48,7 @@ function renderProducts(){
   const a=el("article",undefined,"product-card");
   const media=el("div",undefined,p.kind==="digital"?"product-media ebook-media":"product-media");
   const fallback=el("div",p.icon||"◇","product-icon");fallback.setAttribute("aria-hidden","true");
-  if(p.kind==="digital"&&p.coverImage){const img=el("img");img.src=p.coverImage;img.alt=p.name+" — "+p.author;img.loading="lazy";img.decoding="async";img.style.objectFit="contain";media.append(img);}else if(p.kind==="digital"){const cover=el("div",undefined,"ebook-cover theme-"+p.coverTheme);cover.setAttribute("aria-hidden","true");cover.append(el("span",p.series==="Fiction"?"D. R. ASHBORNE":"MERIBLE GUIDES","cover-brand"),el("span",p.mark,"cover-mark"),el("strong",p.coverTitle,"cover-title"),el("span",p.series,"cover-series"));media.append(cover);}else media.append(fallback);
+  if(p.kind==="digital"&&p.coverImage){const img=el("img");img.src=p.coverImage;img.alt=p.name+(p.author?" — "+p.author:"")+" — book cover";img.loading="lazy";img.decoding="async";img.style.objectFit="contain";media.append(img);}else if(p.kind==="digital"){const cover=el("div",undefined,"ebook-cover theme-"+p.coverTheme);cover.setAttribute("aria-hidden","true");cover.append(el("span",p.series==="Fiction"?"D. R. ASHBORNE":"MERIBLE GUIDES","cover-brand"),el("span",p.mark,"cover-mark"),el("strong",p.coverTitle,"cover-title"),el("span",p.series,"cover-series"));media.append(cover);}else media.append(fallback);
   if(p.photo?.src){
    const img=el("img");img.alt=p.photo.caption;img.loading="lazy";img.decoding="async";img.referrerPolicy="no-referrer";
    img.onload=()=>{fallback.hidden=true;};img.onerror=()=>{img.remove();fallback.hidden=false;};img.src=p.photo.src;media.append(img);
