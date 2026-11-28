@@ -3,6 +3,7 @@ import helmet from "helmet";
 import rateLimit from "express-rate-limit";
 import Stripe from "stripe";
 import {products} from "./catalog.js";
+import {installEbookDelivery, paymentUrl} from "./ebook-delivery.js";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
 const app=express();
@@ -23,7 +24,9 @@ app.post("/api/stripe/webhook",express.raw({type:"application/json"}),(req,res)=
 app.use(express.json({limit:"16kb"}));
 app.use("/api",rateLimit({windowMs:60000,limit:60,standardHeaders:true,legacyHeaders:false}));
 app.get("/health",(_req,res)=>res.json({ok:true}));
-app.get("/api/catalog",(_req,res)=>res.json({products,checkoutEnabled:enabled,contactEmail:process.env.CONTACT_EMAIL||""}));
+const ebookReady=installEbookDelivery(app,root);
+const websiteBook={id:"ebook-website",name:"From Zero to Live",series:"Technology",mark:"WEB",coverTitle:"From Zero to Live",description:"A step-by-step guide to designing, deploying, and managing a website, including practical examples and ways to integrate AI. EPUB edition.",price:999,coverTheme:"blue",category:"eBooks",kind:"digital",status:ebookReady?"available":"coming-soon",icon:"▤",...(ebookReady?{paymentUrl}: {})};
+app.get("/api/catalog",(_req,res)=>res.json({products:[websiteBook,...products],checkoutEnabled:enabled,contactEmail:process.env.CONTACT_EMAIL||""}));
 app.post("/api/checkout",async(req,res)=>{
  if(!enabled)return res.status(503).json({error:"Checkout is not enabled. This is a preview store."});
  const items=req.body?.items;
@@ -42,3 +45,4 @@ app.post("/api/checkout",async(req,res)=>{
 });
 app.use(express.static(path.join(root,"public")));
 app.listen(process.env.PORT||3000,"0.0.0.0",()=>console.log("Merible Market running"));
+
