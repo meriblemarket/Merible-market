@@ -48,5 +48,16 @@ app.post("/api/checkout",async(req,res)=>{
  res.json({url:session.url});
  }catch(e){console.error("Checkout error",e.type||"unknown");res.status(502).json({error:"Checkout unavailable. Try again later."});}
 });
+
+app.get("/books/:id", (req,res) => {
+ const book=products.find(p=>p.id===req.params.id&&p.kind==="digital");
+ if(!book)return res.sendStatus(404);
+ res.sendFile(path.join(root,"public","detail-page.html"));
+});
+app.get("/products/:id", (req,res) => {
+ const product=products.find(p=>p.id===req.params.id&&p.kind!=="digital");
+ if(!product)return res.sendStatus(404);
+ res.sendFile(path.join(root,"public","detail-page.html"));
+});
 app.use(express.static(path.join(root,"public")));
 app.listen(process.env.PORT||3000,"0.0.0.0",()=>console.log("Merible Market running"));
