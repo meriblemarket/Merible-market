@@ -195,3 +195,5 @@ dialog{background:#0b1120;border-color:#2c4862;box-shadow:0 25px 70px #000c,0 0 
 @keyframes entry-brand{from{opacity:0;transform:translateY(15px) scale(.92)}to{opacity:1;transform:none}}
 @keyframes entry-glint{0%{left:-35%}100%{left:115%}}@keyframes entry-pulse{0%,100%{filter:saturate(.9)}50%{filter:saturate(1.25)}}
 @media(prefers-reduced-motion:reduce){.entry-fallback,.entry-word,.entry-glint{animation:none!important}}
+
+.hero .primary,.publishing-feature .primary,.ashes-preorder .primary{color:#02060c;background:linear-gradient(100deg,var(--neon-blue),#96f0ff 52%,var(--neon-pink));border:0;box-shadow:0 0 18px #10caff3d,0 0 22px #ff3bd422;font-weight:850}
