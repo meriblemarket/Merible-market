@@ -197,3 +197,35 @@ dialog{background:#0b1120;border-color:#2c4862;box-shadow:0 25px 70px #000c,0 0 
 @media(prefers-reduced-motion:reduce){.entry-fallback,.entry-word,.entry-glint{animation:none!important}}
 
 .hero .primary,.publishing-feature .primary,.ashes-preorder .primary{color:#02060c;background:linear-gradient(100deg,var(--neon-blue),#96f0ff 52%,var(--neon-pink));border:0;box-shadow:0 0 18px #10caff3d,0 0 22px #ff3bd422;font-weight:850}
+
+/* Keep secondary storefront controls legible on the neon theme. */
+.filters button,
+.detail-button,
+#clear-search,
+dialog button:not(.primary) {
+  background: #3b424e;
+  color: #f5f7fb;
+  border-color: #8892a3;
+}
+
+.filters button[aria-pressed="true"] {
+  background: #303d4e;
+  color: #7aeaff;
+  border-color: var(--neon-blue);
+}
+
+.filters button:not(:disabled):hover,
+.detail-button:hover,
+#clear-search:hover,
+dialog button:not(.primary):not(:disabled):hover {
+  background: #4b5463;
+}
+
+.product-card button:disabled,
+#checkout:disabled {
+  background: #303640;
+  color: #c4cad5;
+  border: 1px solid #687385;
+  box-shadow: none;
+  opacity: 1;
+}
