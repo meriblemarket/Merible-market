@@ -44,7 +44,7 @@ app.post("/api/checkout",async(req,res)=>{
  }
  const base=(process.env.PUBLIC_URL||process.env.RENDER_EXTERNAL_URL||"http://localhost:3000").replace(/\/$/,"");
  try{
- const session=await stripe.checkout.sessions.create({mode:"payment",line_items:lines,success_url:base+"/?checkout=success",cancel_url:base+"/?checkout=cancel",shipping_address_collection:{allowed_countries:["US"]}});
+ const session=await stripe.checkout.sessions.create({mode:"payment",line_items:lines,success_url:base+"/thank-you/",cancel_url:base+"/?checkout=cancel",shipping_address_collection:{allowed_countries:["US"]}});
  res.json({url:session.url});
  }catch(e){console.error("Checkout error",e.type||"unknown");res.status(502).json({error:"Checkout unavailable. Try again later."});}
 });
