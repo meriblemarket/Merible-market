@@ -5,16 +5,16 @@ Build: `npm install --omit=dev`. Start: `npm start`. Node 22.
 
 ## Digital ebook launch
 
-From Zero to Live is $9.99 USD plus applicable tax. The approved existing Stripe Payment Link is https://buy.stripe.com/fZu4gBgCE83D2MNe2c8k800 and the price is `price_1Ugc50QYLFF9CXvfgRTjwO1p`.
+Ten ebooks are listed; each sells through its own Stripe Payment Link. See [EBOOKS.md](EBOOKS.md) for the catalog, which titles still need a Payment Link, and how to add one. From Zero to Live is no longer listed; keep its configuration only so recent buyers can still download, and deactivate its Payment Link in Stripe.
 
 The server requires STRIPE_SECRET_KEY (a live secret or restricted key with read access to Payment Links, Checkout Sessions and line items, PaymentIntents and Charges) for verified downloads. Never commit the key. CONTACT_EMAIL should be `contact@merible.com`. PUBLIC_URL should be `https://merible.com`.
 
 Keep paid files in `private/ebooks/`, never under `public/`. The private GitHub repository is the deployment source for these files. Do not make the repository public with paid assets in its history. Public static routes cannot serve these files.
 
-The Stripe Payment Link must redirect after completion to exactly:
-`https://merible.com/download.html?session_id={CHECKOUT_SESSION_ID}`
+Each Stripe Payment Link must redirect after completion to exactly its book's `downloadPage` in `ebook-config.js`, for example:
+`https://merible.com/download.html?book=build-your-own-linux&session_id={CHECKOUT_SESSION_ID}`
 
-Checkout appears only after the server verifies the active live link, automatic tax, price, quantity, redirect and all three local files. Availability refreshes every minute. If configuration or Stripe access is missing, the Buy button stays unavailable.
+Checkout appears only after the server verifies the active live link, automatic tax, price, quantity, redirect and every local file promised for that book. Availability refreshes every minute. If configuration or Stripe access is missing, the Buy button stays unavailable.
 
 Every download checks the Checkout Session directly with Stripe, requiring the exact live Payment Link and price, a completed paid one-time payment, expected USD subtotal, and a succeeded charge without refunds or disputes. Links expire 30 days after purchase. The session ID is a private bearer credential: keep it out of analytics, access-log exports, and shared screenshots. Responses use `no-store` and `no-referrer` headers. The download page loads no third-party scripts.
 

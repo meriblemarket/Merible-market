@@ -20,3 +20,12 @@
 @media(max-width:720px){.detail-hero{grid-template-columns:1fr}.detail-image{max-width:280px}.detail-shell{padding-inline:16px}}
 
 .detail-main{display:block;padding:0;border:0;background:transparent;box-shadow:none;align-items:stretch}.detail-reviews a{color:#22d9ff}
+
+/* Book detail extras */
+.detail-subtitle{font-size:1.05rem;color:var(--muted,#6b6b6b);margin:-.2rem 0 .4rem;line-height:1.4}
+.detail-author{font-weight:600;margin:0 0 .8rem}
+.detail-facts{font-size:.9rem;color:var(--muted,#6b6b6b)}
+.detail-about{max-width:760px;margin:2.5rem auto 0;padding:0 1rem;line-height:1.65}
+.detail-about h2{font-size:1.2rem;margin:1.6rem 0 .5rem}
+.detail-highlights{padding-left:1.2rem}
+.detail-highlights li{margin:.35rem 0}

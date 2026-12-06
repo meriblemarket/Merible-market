@@ -53,7 +53,7 @@ function renderProducts(){
   const detail=el("button",p.kind==="digital"?"Read book details":"View item details","detail-button");detail.type="button";detail.setAttribute("aria-label","View details for "+p.name);detail.onclick=()=>openDetails(p);a.append(detail);
   if(p.kind==="digital"&&p.purchaseUrl){const link=el("a","Buy ebook — "+usd(p.price),"primary");link.href=p.purchaseUrl;a.append(link);grid.append(a);continue;}
   if(p.id==="sword-of-ashes"){const link=el("a","Teaser & preorder information","primary");link.href="/sword-of-ashes.html";a.append(link);grid.append(a);continue;}
-  if(p.id==="from-zero-to-live"){const link=el("a",p.status==="available"?"Get ebook — $9.99":"Explore the guide","primary");link.href="/from-zero-to-live.html";a.append(link);grid.append(a);continue;}
+  
   if(p.kind==="digital"&&p.purchaseUrl){const link=el("a","Buy ebook — "+usd(p.price),"primary");link.href=p.purchaseUrl;a.append(link);grid.append(a);continue;}
   const b=el("button",p.status==="coming-soon"?"Coming soon":"Add to cart","primary");if(p.status==="coming-soon"){b.disabled=true;b.setAttribute("aria-label",p.name+" — coming soon");a.append(b);grid.append(a);continue;}b.setAttribute("aria-label","Add "+p.name+" to cart");b.onclick=()=>{cart[p.id]=Math.min(10,(cart[p.id]||0)+1);save();};a.append(b);grid.append(a);
  }
