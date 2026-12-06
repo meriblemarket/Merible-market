@@ -158,7 +158,7 @@ export const products = [
   "name": "There’s Something About Python",
   "subtitle": "The Beginner’s Guide to Get the Snake",
   "series": "Technology",
-  "author": "Blaine",
+  "author": "D. R. Ashborne",
   "coverTitle": "There’s Something About Python",
   "coverImage": "/media/covers/theres-something-about-python.webp",
   "description": "Your first program in ten minutes. Your first real project by the last page.",
