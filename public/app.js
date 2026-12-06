@@ -7,7 +7,7 @@ function departments(){return ["All",...new Set(catalog.map(p=>p.category))];}
 function setDepartment(category,scroll=false){if(!departments().includes(category))return;filter=category;ebookTopic="All";query="";$("search-input").value="";renderFilters();renderProducts();if(scroll)$("shop").scrollIntoView({block:"start"});}
 function selectProducts(items,department,topic,term,order){
  const words=term.toLowerCase().trim().split(/\s+/).filter(Boolean);
- const result=items.filter(p=>(department==="All"||p.category===department)&&(department!=="eBooks"||topic==="All"||p.series===topic)&&words.every(w=>[p.name,p.description,p.category,p.series||""].join(" ").toLowerCase().includes(w)));
+ const result=items.filter(p=>(department==="All"||p.category===department)&&(!["All","eBooks"].includes(department)||topic==="All"||p.series===topic)&&words.every(w=>[p.name,p.description,p.category,p.series||""].join(" ").toLowerCase().includes(w)));
  if(order==="price-asc")result.sort((a,b)=>(a.price??Infinity)-(b.price??Infinity));
  if(order==="price-desc")result.sort((a,b)=>(b.price??-Infinity)-(a.price??-Infinity));
  if(order==="name")result.sort((a,b)=>a.name.localeCompare(b.name));
@@ -33,7 +33,7 @@ function renderProducts(){
  const grid=$("products");grid.replaceChildren();
  const shown=selectProducts(catalog,filter,ebookTopic,query,sort);
  $("clear-search").hidden=!query;
- $("ebook-info").hidden=filter!=="eBooks";
+ $("ebook-info").hidden=false;$("filters").hidden=departments().length<=2;
  $("department-title").textContent=query?"Search results":filter==="All"?"All eBooks":filter;
  $("product-count").textContent=shown.length+" "+(shown.length===1?"item":"items");
  if(!shown.length){grid.append(el("p","No matching items. Try another search or department.","empty-products"));return;}
