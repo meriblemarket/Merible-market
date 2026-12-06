@@ -12,12 +12,12 @@
 | `build-your-own-linux` | Build Your Own Linux | PDF, EPUB | $9.99 | configured |
 | `ebook-vacant` | Abandoned to Sold | PDF, EPUB | $9.99 | configured |
 | `prospectors-guide` | The Prospector’s Guide to Gold and Diamonds | PDF, EPUB | $9.99 | configured |
-| `ebook-networking` | Networking Made Practical | PDF, EPUB | $9.99 | **needed** |
-| `ebook-python` | There’s Something About Python | PDF, EPUB | $4.99 | **needed** |
-| `ebook-rehab` | From Zero to Valuable | PDF, EPUB | $4.99 | **needed** |
-| `ebook-tax` | Tax Sales and Land Banks Explained | PDF, EPUB | $4.99 | **needed** |
+| `ebook-networking` | Networking Made Practical | PDF, EPUB | $9.99 | configured |
+| `ebook-python` | There’s Something About Python | PDF, EPUB | $4.99 | configured |
+| `ebook-rehab` | From Zero to Valuable | PDF, EPUB | $4.99 | configured |
+| `ebook-tax` | Tax Sales and Land Banks Explained | PDF, EPUB | $4.99 | configured |
 
-`from-zero-to-live` is no longer listed in the catalog. Its entry stays in `ebook-config.js` with `listed: false` so anyone who bought it in the last 30 days can still download it. Deactivate its Payment Link in Stripe so it can no longer be bought.
+`from-zero-to-live` is no longer listed in the catalog. Its entry stays in `ebook-config.js` with `listed: false` so anyone who bought it in the last 30 days can still download it. Its Payment Links are deactivated in Stripe, so it can no longer be bought.
 
 ## How a title becomes purchasable
 

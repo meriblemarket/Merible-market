@@ -13,9 +13,9 @@ export const EBOOKS = [
     "id": "ebook-networking",
     "name": "Networking Made Practical",
     "price": 999,
-    "priceId": "",
-    "paymentLinkId": "",
-    "paymentLink": "",
+    "priceId": "price_1UjnjgQYLFF9CXvfvh4KMp3s",
+    "paymentLinkId": "plink_1Ujnk1QYLFF9CXvfbWbTyaeI",
+    "paymentLink": "https://buy.stripe.com/28E7sN3PSes1cnncY88k80a",
     "formats": {
       "pdf": [
         "networking-made-practical.pdf",
@@ -53,9 +53,9 @@ export const EBOOKS = [
     "id": "ebook-tax",
     "name": "Tax Sales and Land Banks Explained",
     "price": 499,
-    "priceId": "",
-    "paymentLinkId": "",
-    "paymentLink": "",
+    "priceId": "price_1UjnjrQYLFF9CXvf1xWUcM62",
+    "paymentLinkId": "plink_1Ujnk4QYLFF9CXvf2f4mdpWg",
+    "paymentLink": "https://buy.stripe.com/7sY3cxgCE83D1IJ5vG8k80d",
     "formats": {
       "pdf": [
         "tax-sales-and-land-banks-explained.pdf",
@@ -137,9 +137,9 @@ export const EBOOKS = [
     "id": "ebook-python",
     "name": "There’s Something About Python",
     "price": 499,
-    "priceId": "",
-    "paymentLinkId": "",
-    "paymentLink": "",
+    "priceId": "price_1UjnjpQYLFF9CXvftv4SXyMt",
+    "paymentLinkId": "plink_1Ujnk2QYLFF9CXvfwjwb7Vem",
+    "paymentLink": "https://buy.stripe.com/dRm7sNaeg83DgDDf6g8k80b",
     "formats": {
       "pdf": [
         "theres-something-about-python.pdf",
@@ -157,9 +157,9 @@ export const EBOOKS = [
     "id": "ebook-rehab",
     "name": "From Zero to Valuable",
     "price": 499,
-    "priceId": "",
-    "paymentLinkId": "",
-    "paymentLink": "",
+    "priceId": "price_1UjnjqQYLFF9CXvfRvUIE4NK",
+    "paymentLinkId": "plink_1Ujnk3QYLFF9CXvfb7DwJUwB",
+    "paymentLink": "https://buy.stripe.com/8x2cN7bikes1afff6g8k80c",
     "formats": {
       "pdf": [
         "from-zero-to-valuable.pdf",
