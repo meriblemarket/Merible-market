@@ -80,7 +80,7 @@ article{background:#fff;border-color:var(--line)}article a,.product-category{col
 .photo-credit,.photo-credit a{color:#526175}.product-card{padding:12px;box-shadow:0 2px 5px #152a3b08}.product-card .detail-button{margin-bottom:7px;font-weight:650}
 .primary{background:#08796e;color:white}.hero .primary,.publishing-feature .primary{background:#69d9bc;color:#082b27}
 .product-card button:disabled{background:#e9edf1;color:#526175}.product-card h3{font-size:16px}
-.ebook-info{background:#e9f4f1;border-color:#c4ded8}.ebook-media{background:#e4eaee}
+.ebook-info{background:#141e30;border-color:#40516d}.ebook-media{background:#e4eaee}
 input,textarea,select{background:white;color:var(--ink);border-color:#b8c5d1}
 dialog{background:white;color:var(--ink);border-color:var(--line)}dialog button:not(.primary){background:#e8eef4;color:var(--ink);border-color:var(--line)}
 footer{background:#0b1525;color:#e5eef7;padding:32px clamp(16px,4vw,56px)}footer p{color:#b9c7d7;margin:5px 0}footer a{display:block}footer .brand{display:inline-block}.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:20px}.footer-grid>div{display:flex;flex-direction:column;gap:6px}.footer-bottom{border-top:1px solid #334155;margin-top:22px;padding-top:16px}
