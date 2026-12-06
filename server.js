@@ -31,7 +31,13 @@ app.use(express.json({limit:"16kb"}));
 app.use("/api",rateLimit({windowMs:60000,limit:60,standardHeaders:true,legacyHeaders:false}));
 app.get("/health",(_req,res)=>res.json({ok:true}));
 for(const {store} of stores.values())store.mount(app);
-app.get("/api/catalog",(_req,res)=>res.json({products:products.map(p=>{const entry=stores.get(p.id);return entry?{...p,price:entry.book.price,status:entry.store.ready?"available":"coming-soon",purchaseUrl:entry.store.ready?entry.book.paymentLink:null,editionNote:entry.store.ready?(p.id==='from-zero-to-live'?'PDF + EPUB + starter code.':'EPUB edition.')+' $9.99 USD plus applicable tax. Download after payment.':'Purchase and download delivery are being prepared.'}:p;}),checkoutEnabled:enabled,digitalCheckoutEnabled:[...stores.values()].some(({store})=>store.ready),contactEmail:process.env.CONTACT_EMAIL||"contact@merible.com"}));
+const FORMAT_LABELS={pdf:"PDF",epub:"EPUB",code:"source code (ZIP)",starter:"starter code (ZIP)"};
+const usdText=c=>"$"+(c/100).toFixed(2);
+function editionNote(book,ready){
+ const formats=Object.keys(book.formats).map(f=>FORMAT_LABELS[f]||f).join(" + ");
+ return ready?formats+". "+usdText(book.price)+" USD plus applicable tax. Download right after payment.":formats+". Checkout for this title is being prepared.";
+}
+app.get("/api/catalog",(_req,res)=>res.json({products:products.map(p=>{const entry=stores.get(p.id);return entry?{...p,price:entry.book.price,status:entry.store.ready?"available":"coming-soon",purchaseUrl:entry.store.ready?entry.book.paymentLink:null,editionNote:editionNote(entry.book,entry.store.ready)}:p;}),checkoutEnabled:enabled,digitalCheckoutEnabled:[...stores.values()].some(({store})=>store.ready),contactEmail:process.env.CONTACT_EMAIL||"contact@merible.com"}));
 app.post("/api/checkout",async(req,res)=>{
  if(!enabled)return res.status(503).json({error:"Checkout is not enabled. This is a preview store."});
  const items=req.body?.items;

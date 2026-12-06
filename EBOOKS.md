@@ -1,13 +1,43 @@
 # Ebook checkout and delivery
 
-`ebook-config.js` maps all seven user-provided individual Stripe Payment Links to their verified product prices ($9.99 USD), private files, download API routes and expected return URLs.
+`ebook-config.js` lists every ebook: its price, its Stripe Payment Link, the private files a buyer receives and the download page Stripe returns them to. `catalog.js` holds the store copy for each book (title, subtitle, author, description, full blurb, highlights, audience, page count and cover).
 
-The catalog exposes a Buy button only after the live server verifies the active link, exact price and quantity, automatic-tax configuration, correct post-payment redirect, and every promised local file. A configured link alone does not make a title available.
+## The catalog (December 2026)
 
-Present deployment files: From Zero to Live (PDF, EPUB, starter ZIP), Build Your Own Linux (EPUB), and Prospector’s Guide to Gold and Diamonds (EPUB).
+| Site id | Title | Files | Price | Stripe link |
+|---|---|---|---|---|
+| `sword-of-ashes` | The Sword of Ashes (Book One) | PDF, EPUB | $9.99 | configured |
+| `broken-crown` | The Broken Crown (Book Two) | PDF, EPUB | $9.99 | configured |
+| `build-it-to-learn-it` | Build It to Learn It | PDF, EPUB, source-code ZIP | $9.99 | configured |
+| `build-your-own-linux` | Build Your Own Linux | PDF, EPUB | $9.99 | configured |
+| `ebook-vacant` | Abandoned to Sold | PDF, EPUB | $9.99 | configured |
+| `prospectors-guide` | The Prospector’s Guide to Gold and Diamonds | PDF, EPUB | $9.99 | configured |
+| `ebook-networking` | Networking Made Practical | PDF, EPUB | $9.99 | **needed** |
+| `ebook-python` | There’s Something About Python | PDF, EPUB | $4.99 | **needed** |
+| `ebook-rehab` | From Zero to Valuable | PDF, EPUB | $4.99 | **needed** |
+| `ebook-tax` | Tax Sales and Land Banks Explained | PDF, EPUB | $4.99 | **needed** |
 
-Pending deployment files: Abandoned to Sold, Build It to Learn It, The Sword of Ashes and The Broken Crown. Their checkout mappings are prepared but they must remain unavailable until their files and return URLs pass verification. Do not publish the retired all-seven bundle: it has no bundle fulfillment flow.
+`from-zero-to-live` is no longer listed in the catalog. Its entry stays in `ebook-config.js` with `listed: false` so anyone who bought it in the last 30 days can still download it. Deactivate its Payment Link in Stripe so it can no longer be bought.
 
-Each link's Stripe `after_completion.redirect.url` must equal its `downloadPage` in `ebook-config.js`. The existing live read key must have the permissions in DEPLOY.md. Download verification checks the exact paid product, refunds, disputes and expiry. No email delivery system is configured.
+## How a title becomes purchasable
 
-Validation: `npm test` covers 35 cases including all seven configurations, missing files, wrong redirects, cross-book purchase rejection and authenticated HTTP downloads. Mocked payment tests do not constitute a real customer payment test.
+The catalog shows a Buy button only after the live server verifies, every minute, that the title's Payment Link is active and live, has exactly one line item at the configured price and quantity 1, has automatic tax on, redirects after payment to exactly the title's `downloadPage`, and that every file in its `formats` exists in `private/ebooks/`. A configured link alone does not make a title available.
+
+Files for the existing Payment Links now include a PDF. No Stripe change is needed for that: buyers simply get an extra download button.
+
+### Opening sales for the four new titles
+
+For each title marked **needed** above:
+
+1. In Stripe, create a product and a one-time USD price at the amount shown.
+2. Create a Payment Link for that price with quantity 1 and automatic tax on.
+3. Under *After payment*, choose *Don't show confirmation page* and redirect to the title's `downloadPage`, for example `https://merible.com/download.html?book=ebook-networking&session_id={CHECKOUT_SESSION_ID}`.
+4. Paste the price ID (`price_…`), Payment Link ID (`plink_…`) and the link URL into the title's entry in `ebook-config.js`, and redeploy. If you use a different price, change `price` there too (in cents).
+
+## Updating a book
+
+Replace the file in `private/ebooks/` with the same name and redeploy. Keep paid files out of `public/`.
+
+## Validation
+
+`npm test` checks every configuration: distinct routes and links, every listed title in the catalog with a cover, every promised file present, titles without a link staying "coming soon", and each configured link's purchase, redirect and cross-book rejection rules with mocked Stripe records. Mocked payment tests do not constitute a real customer payment test.
