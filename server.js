@@ -4,6 +4,7 @@ import rateLimit from "express-rate-limit";
 import Stripe from "stripe";
 import {products} from "./catalog.js";
 import path from "node:path";
+import {readFileSync} from "node:fs";
 import {fileURLToPath} from "node:url";
 import {EBOOKS} from "./ebook-config.js";
 import {digitalStore} from "./digital-store.js";
@@ -55,15 +56,59 @@ app.post("/api/checkout",async(req,res)=>{
  }catch(e){console.error("Checkout error",e.type||"unknown");res.status(502).json({error:"Checkout unavailable. Try again later."});}
 });
 
-app.get("/books/:id", (req,res) => {
- const book=products.find(p=>p.id===req.params.id&&p.kind==="digital");
- if(!book)return res.sendStatus(404);
- res.sendFile(path.join(root,"public","detail-page.html"));
+
+const siteOrigin = "https://merible.com";
+const guidePath = "/guides/linux-system-report-with-bash";
+const productPath = p => `/${p.kind === "digital" ? "books" : "products"}/${encodeURIComponent(p.id)}`;
+const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const detailTemplate = readFileSync(path.join(root, "public", "detail-page.html"), "utf8");
+function sendDetail(req, res) {
+ const product = products.find(p => p.id === req.params.id && productPath(p).split("/")[1] === req.path.split("/")[1]);
+ if (!product) return res.sendStatus(404);
+ const title = [product.name, product.author, "Merible"].filter(Boolean).join(" | ");
+ const summary = [product.description, ...(product.blurb || [])].filter(Boolean);
+ const html = detailTemplate
+  .replace('<meta name="description" content="">', () => `<meta name="description" content="${escapeHtml(product.description)}"><link rel="canonical" href="${siteOrigin}${productPath(product)}">`)
+  .replace("<title>Merible | Details</title>", () => `<title>${escapeHtml(title)}</title>`)
+  .replace("Loading details…", () => `<h1>${escapeHtml(product.name)}</h1>${summary.map(p => `<p>${escapeHtml(p)}</p>`).join("")}`);
+ res.type("html").send(html);
+}
+
+app.get(["/books/:id", "/products/:id"], sendDetail);
+app.get("/robots.txt", (_req, res) => res.type("text").send(`User-agent: *\nDisallow: /api/\nSitemap: ${siteOrigin}/sitemap.xml\n`));
+app.get("/sitemap.xml", (_req, res) => {
+ const paths = ["/", guidePath, ...products.map(productPath)];
+ res.type("xml").send(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${paths.map(p => `<url><loc>${escapeHtml(siteOrigin + p)}</loc></url>`).join("")}</urlset>`);
 });
-app.get("/products/:id", (req,res) => {
- const product=products.find(p=>p.id===req.params.id&&p.kind!=="digital");
- if(!product)return res.sendStatus(404);
- res.sendFile(path.join(root,"public","detail-page.html"));
-});
+app.get(guidePath, (_req, res) => res.type("html").send(`<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Build a Linux System Report With Bash | Merible Code Lab</title>
+<meta name="description" content="Write a Bash script that reports disk space, memory, uptime and local IP addresses on Linux.">
+<link rel="canonical" href="${siteOrigin}${guidePath}"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/detail-pages.css"></head>
+<body><header class="detail-nav"><a href="/">Merible Market</a></header><main class="detail-shell">
+<h1>How to Build a Linux System Report With Bash</h1>
+<p>Collect your hostname, disk usage, available memory, uptime and local IP addresses in one command. This example uses a typical desktop or server Linux installation.</p>
+<p>Save the following as <code>sysinfo.sh</code>.</p>
+<pre><code>#!/usr/bin/env bash
+set -euo pipefail
+
+printf 'Host: %s\\n' "$(hostname)"
+printf '\\nDisk usage\\n'
+df -h
+printf '\\nMemory\\n'
+free -h
+printf '\\nUptime\\n'
+uptime
+printf '\\nLocal IP addresses\\n'
+hostname -I</code></pre>
+<p>Run <code>bash sysinfo.sh</code> from the folder where you saved it. In the disk report, look at the <strong>Avail</strong> column for the filesystem you care about. In the memory report, <strong>available</strong> estimates how much RAM new programs can use. Uptime shows how long the system has been running and reports load averages. The addresses come from your machine’s network interfaces.</p>
+<p>On Android Termux, some utilities or options can differ by installation. If <code>hostname -I</code> is unavailable, check <strong>Settings → About tablet → IP address</strong> or your Wi-Fi network details.</p>
+<p>For more Bash and Python projects, see <a href="/books/build-it-to-learn-it">Build It to Learn It</a>.</p></main></body></html>`));
+
+const ebookLinks = `<section aria-label="Ebook links"><h2>Explore Merible ebooks</h2><ul>${products.filter(p => p.kind === "digital").map(p => `<li><a href="${productPath(p)}">${escapeHtml(p.name)}</a></li>`).join("")}</ul></section>`;
+const homeTemplate = readFileSync(path.join(root, "public", "index.html"), "utf8")
+ .replace("</head>", '<link rel="canonical" href="https://merible.com/"></head>')
+ .replace("</main>", () => `<section><h2>Merible Code Lab</h2><p><a href="${guidePath}">How to build a Linux system report with Bash</a></p></section>${ebookLinks}</main>`);
+app.get("/", (_req, res) => res.type("html").send(homeTemplate));
 app.use(express.static(path.join(root,"public")));
 app.listen(process.env.PORT||3000,"0.0.0.0",()=>console.log("Merible Market running"));
