@@ -2,7 +2,7 @@
 const status=document.getElementById('purchase-status'),files=document.getElementById('download-files'),retry=document.getElementById('retry-purchase');
 const session=new URLSearchParams(location.search).get('session_id')||'';
 const book=new URLSearchParams(location.search).get('book')||'from-zero-to-live';
-const apiPrefixes={'from-zero-to-live':'/api','prospectors-guide':'/api/prospectors','build-your-own-linux':'/api/books/build-your-own-linux','ebook-vacant':'/api/books/ebook-vacant','build-it-to-learn-it':'/api/books/build-it-to-learn-it','sword-of-ashes':'/api/books/sword-of-ashes','broken-crown':'/api/books/broken-crown','ebook-networking':'/api/books/ebook-networking','ebook-python':'/api/books/ebook-python','ebook-rehab':'/api/books/ebook-rehab','ebook-tax':'/api/books/ebook-tax'};
+const apiPrefixes={'from-zero-to-live':'/api','prospectors-guide':'/api/prospectors','side-business-autopilot':'/api/books/side-business-autopilot','build-your-own-linux':'/api/books/build-your-own-linux','ebook-vacant':'/api/books/ebook-vacant','build-it-to-learn-it':'/api/books/build-it-to-learn-it','sword-of-ashes':'/api/books/sword-of-ashes','broken-crown':'/api/books/broken-crown','ebook-networking':'/api/books/ebook-networking','ebook-python':'/api/books/ebook-python','ebook-rehab':'/api/books/ebook-rehab','ebook-tax':'/api/books/ebook-tax'};
 const apiPrefix=Object.hasOwn(apiPrefixes,book)?apiPrefixes[book]:null;
 const labels={pdf:'Download PDF',epub:'Download EPUB',code:'Download source code (ZIP)',starter:'Download starter code (ZIP)'};
 async function check(){

@@ -9,6 +9,7 @@
 | `sword-of-ashes` | The Sword of Ashes (Book One) | PDF, EPUB | $9.99 | configured |
 | `broken-crown` | The Broken Crown (Book Two) | PDF, EPUB | $9.99 | configured |
 | `build-it-to-learn-it` | Build It to Learn It | PDF, EPUB, source-code ZIP | $9.99 | configured |
+| `side-business-autopilot` | The Side Business Autopilot | PDF, EPUB, source-code ZIP | $6.99 | **needed** (files too) |
 | `build-your-own-linux` | Build Your Own Linux | PDF, EPUB | $9.99 | configured |
 | `ebook-vacant` | Abandoned to Sold | PDF, EPUB | $9.99 | configured |
 | `prospectors-guide` | The Prospector’s Guide to Gold and Diamonds | PDF, EPUB | $9.99 | configured |
@@ -25,7 +26,7 @@ The catalog shows a Buy button only after the live server verifies, every minute
 
 Files for the existing Payment Links now include a PDF. No Stripe change is needed for that: buyers simply get an extra download button.
 
-### Opening sales for the four new titles
+### Opening sales for a new title
 
 For each title marked **needed** above:
 

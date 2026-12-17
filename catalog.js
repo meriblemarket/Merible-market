@@ -88,6 +88,42 @@ export const products = [
   "icon": "▤"
  },
  {
+  "id": "side-business-autopilot",
+  "name": "The Side Business Autopilot",
+  "subtitle": "Ten Small Python Tools That Handle the Paperwork, With AI as Your Helper",
+  "series": "Technology",
+  "author": "D. R. Ashborne",
+  "coverTitle": "The Side Business Autopilot",
+  "coverImage": "/media/covers/the-side-business-autopilot.webp",
+  "description": "You do the work. Let your computer do the paperwork.",
+  "blurb": [
+   "Running a small business on the side means doing two jobs: the work people pay you for, and the paperwork nobody does. The Side Business Autopilot hands the routine part of that second job to your computer.",
+   "You’ll set up ten small Python tools that log your income and expenses, create invoices, draft polite late-payment reminders, check your prices, report on your month, tidy your downloads, back up your records and check your website. Then one command runs the routine jobs and shows you what still needs your attention.",
+   "There are no extra packages to install and no monthly fees. Your records stay on your own computer in simple files that any spreadsheet can open. You’ll also learn how to ask an AI assistant for a new tool, and how to check its work before you trust it."
+  ],
+  "highlights": [
+   "How to pick the chores that are worth automating",
+   "How to create an invoice with one command and draft reminders for late ones",
+   "Why adding 20% to your cost doesn’t leave you with a 20% profit margin",
+   "How to make backups, test them and restore them",
+   "How to schedule everything on Windows, Mac or Linux",
+   "How to review AI-written code before it touches your records",
+   "A 30-day plan, a command cheat sheet and a plain-language glossary"
+  ],
+  "audience": "Freelancers, makers, online sellers and anyone running a small business alone. You don’t need coding experience, just the confidence to install a program and type a command.",
+  "pages": 74,
+  "formats": [
+   "pdf",
+   "epub",
+   "code"
+  ],
+  "price": 699,
+  "category": "eBooks",
+  "kind": "digital",
+  "status": "coming-soon",
+  "icon": "▤"
+ },
+ {
   "id": "build-your-own-linux",
   "name": "Build Your Own Linux",
   "subtitle": "Learn How an Operating System Really Works — a Hands-On Gentoo Build That Teaches the Command Line, Bash and Python",

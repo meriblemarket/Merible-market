@@ -5,7 +5,7 @@ Build: `npm install --omit=dev`. Start: `npm start`. Node 22.
 
 ## Digital ebook launch
 
-Ten ebooks are listed; each sells through its own Stripe Payment Link. See [EBOOKS.md](EBOOKS.md) for the catalog, which titles still need a Payment Link, and how to add one. From Zero to Live is no longer listed; keep its configuration only so recent buyers can still download, and deactivate its Payment Link in Stripe.
+Eleven ebooks are listed; each sells through its own Stripe Payment Link once that link is configured. See [EBOOKS.md](EBOOKS.md) for the catalog, which titles still need a Payment Link, and how to add one. From Zero to Live is no longer listed; keep its configuration only so recent buyers can still download, and deactivate its Payment Link in Stripe.
 
 The server requires STRIPE_SECRET_KEY (a live secret or restricted key with read access to Payment Links, Checkout Sessions and line items, PaymentIntents and Charges) for verified downloads. Never commit the key. CONTACT_EMAIL should be `contact@merible.com`. PUBLIC_URL should be `https://merible.com`.
 
