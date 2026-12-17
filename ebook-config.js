@@ -114,6 +114,30 @@ export const EBOOKS = [
     "downloadPage": "https://merible.com/download.html?book=build-it-to-learn-it&session_id={CHECKOUT_SESSION_ID}"
   },
   {
+    "id": "side-business-autopilot",
+    "name": "The Side Business Autopilot",
+    "price": 699,
+    "priceId": "",
+    "paymentLinkId": "",
+    "paymentLink": "",
+    "formats": {
+      "pdf": [
+        "side-business-autopilot.pdf",
+        "application/pdf"
+      ],
+      "epub": [
+        "side-business-autopilot.epub",
+        "application/epub+zip"
+      ],
+      "code": [
+        "side-business-autopilot-code.zip",
+        "application/zip"
+      ]
+    },
+    "apiPrefix": "/api/books/side-business-autopilot",
+    "downloadPage": "https://merible.com/download.html?book=side-business-autopilot&session_id={CHECKOUT_SESSION_ID}"
+  },
+  {
     "id": "build-your-own-linux",
     "name": "Build Your Own Linux",
     "price": 999,
