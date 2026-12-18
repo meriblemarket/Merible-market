@@ -237,5 +237,109 @@ export const EBOOKS = [
     "apiPrefix": "/api",
     "downloadPage": "https://merible.com/download.html?session_id={CHECKOUT_SESSION_ID}",
     "listed": false
+  },
+  {
+    "id": "cybersecurity-for-normal-people",
+    "name": "Cybersecurity for Normal People",
+    "price": 999,
+    "priceId": "price_1UnmLyQYLFF9CXvfSOXiIfK3",
+    "paymentLinkId": "plink_1UnmMEQYLFF9CXvfVNxAd6Rv",
+    "paymentLink": "https://buy.stripe.com/00wcN7gCE97H2MNf6g8k80e",
+    "formats": {
+      "pdf": [
+        "cybersecurity-for-normal-people.pdf",
+        "application/pdf"
+      ],
+      "epub": [
+        "cybersecurity-for-normal-people.epub",
+        "application/epub+zip"
+      ]
+    },
+    "apiPrefix": "/api/books/cybersecurity-for-normal-people",
+    "downloadPage": "https://merible.com/download.html?book=cybersecurity-for-normal-people&session_id={CHECKOUT_SESSION_ID}"
+  },
+  {
+    "id": "side-business-autopilot",
+    "name": "The Side Business Autopilot",
+    "price": 999,
+    "priceId": "price_1UnmMLQYLFF9CXvfvvweMoas",
+    "paymentLinkId": "plink_1UnmMNQYLFF9CXvfKwINwFnh",
+    "paymentLink": "https://buy.stripe.com/9B6bJ3cmocjT877gak8k80f",
+    "formats": {
+      "pdf": [
+        "the-side-business-autopilot.pdf",
+        "application/pdf"
+      ],
+      "epub": [
+        "the-side-business-autopilot.epub",
+        "application/epub+zip"
+      ],
+      "code": [
+        "autopilot.zip",
+        "application/zip"
+      ]
+    },
+    "apiPrefix": "/api/books/side-business-autopilot",
+    "downloadPage": "https://merible.com/download.html?book=side-business-autopilot&session_id={CHECKOUT_SESSION_ID}"
+  },
+  {
+    "id": "transient-time-tree",
+    "name": "The Transient Time Tree",
+    "price": 999,
+    "priceId": "price_1UnmMRQYLFF9CXvf7SCo3rie",
+    "paymentLinkId": "plink_1UnmMTQYLFF9CXvf88vgasQF",
+    "paymentLink": "https://buy.stripe.com/28EeVf1HKgA91IJ5vG8k80g",
+    "formats": {
+      "pdf": [
+        "the-transient-time-tree.pdf",
+        "application/pdf"
+      ],
+      "epub": [
+        "the-transient-time-tree.epub",
+        "application/epub+zip"
+      ]
+    },
+    "apiPrefix": "/api/books/transient-time-tree",
+    "downloadPage": "https://merible.com/download.html?book=transient-time-tree&session_id={CHECKOUT_SESSION_ID}"
+  },
+  {
+    "id": "ai-side-hustle-playbook",
+    "name": "The AI Side Hustle Playbook – Expanded Edition",
+    "price": 999,
+    "priceId": "price_1UnmMYQYLFF9CXvfUNReUcbn",
+    "paymentLinkId": "plink_1UnmMaQYLFF9CXvffslvONKe",
+    "paymentLink": "https://buy.stripe.com/00w3cx5Y083DbjjcY88k80h",
+    "formats": {
+      "pdf": [
+        "the-ai-side-hustle-playbook-expanded.pdf",
+        "application/pdf"
+      ],
+      "epub": [
+        "the-ai-side-hustle-playbook-expanded.epub",
+        "application/epub+zip"
+      ]
+    },
+    "apiPrefix": "/api/books/ai-side-hustle-playbook",
+    "downloadPage": "https://merible.com/download.html?book=ai-side-hustle-playbook&session_id={CHECKOUT_SESSION_ID}"
+  },
+  {
+    "id": "beginners-guide-to-building-wealth",
+    "name": "The Beginner's Guide to Building Wealth",
+    "price": 999,
+    "priceId": "price_1UnmMfQYLFF9CXvfJb7gHPGU",
+    "paymentLinkId": "plink_1UnmMgQYLFF9CXvfr3yiJlBc",
+    "paymentLink": "https://buy.stripe.com/7sY3cx3PSgA92MN4rC8k80i",
+    "formats": {
+      "pdf": [
+        "the-beginners-guide-to-building-wealth.pdf",
+        "application/pdf"
+      ],
+      "epub": [
+        "the-beginners-guide-to-building-wealth.epub",
+        "application/epub+zip"
+      ]
+    },
+    "apiPrefix": "/api/books/beginners-guide-to-building-wealth",
+    "downloadPage": "https://merible.com/download.html?book=beginners-guide-to-building-wealth&session_id={CHECKOUT_SESSION_ID}"
   }
 ];
