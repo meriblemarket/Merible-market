@@ -16,6 +16,11 @@
 | `ebook-python` | There’s Something About Python | PDF, EPUB | $4.99 | configured |
 | `ebook-rehab` | From Zero to Valuable | PDF, EPUB | $4.99 | configured |
 | `ebook-tax` | Tax Sales and Land Banks Explained | PDF, EPUB | $4.99 | configured |
+| `cybersecurity-for-normal-people` | Cybersecurity for Normal People | PDF, EPUB | $9.99 | configured |
+| `side-business-autopilot` | The Side Business Autopilot | PDF, EPUB, scripts ZIP | $9.99 | configured |
+| `transient-time-tree` | The Transient Time Tree | PDF, EPUB | $9.99 | configured |
+| `ai-side-hustle-playbook` | The AI Side Hustle Playbook – Expanded Edition | PDF, EPUB | $9.99 | configured |
+| `beginners-guide-to-building-wealth` | The Beginner's Guide to Building Wealth | PDF, EPUB | $9.99 | configured |
 
 `from-zero-to-live` is no longer listed in the catalog. Its entry stays in `ebook-config.js` with `listed: false` so anyone who bought it in the last 30 days can still download it. Its Payment Links are deactivated in Stripe, so it can no longer be bought.
 
